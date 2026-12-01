@@ -9,7 +9,7 @@
 | Sharun Manakkara | psromeo02 |
 
 ## Architecture
-![Architecture Diagram](docs/alma-architecture-v2.jpeg)
+![Architecture Diagram](docs/Alma%20CLoud%20Diagram.jpeg)
 
 - Frontend: AWS Amplify + CloudFront
 - API: Amazon API Gateway (HTTP API)
