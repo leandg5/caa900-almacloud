@@ -146,21 +146,21 @@
       </div>
       <div class="login-group">
         <div class="login-label">Password</div>
-        <input class="login-input" type="password" id="loginPassword" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()" />
+        <input class="login-input" type="password" id="loginPassword" placeholder="••••••••" />
       </div>
-      <button class="btn-login" onclick="doLogin()">Sign In</button>
+      <button class="btn-login" id="btnLogin">Sign In</button>
     </div>
     <div id="stepNewPassword" style="display:none">
       <div class="login-info" style="margin-bottom:1rem">A new password is required to continue.</div>
       <div class="login-group">
         <div class="login-label">New Password</div>
-        <input class="login-input" type="password" id="newPassword" placeholder="Min. 8 characters" onkeydown="if(event.key==='Enter')doNewPassword()" />
+        <input class="login-input" type="password" id="newPassword" placeholder="Min. 8 characters" />
       </div>
       <div class="login-group">
         <div class="login-label">Confirm New Password</div>
-        <input class="login-input" type="password" id="confirmPassword" placeholder="Repeat password" onkeydown="if(event.key==='Enter')doNewPassword()" />
+        <input class="login-input" type="password" id="confirmPassword" placeholder="Repeat password" />
       </div>
-      <button class="btn-login" onclick="doNewPassword()">Set New Password</button>
+      <button class="btn-login" id="btnNewPassword">Set New Password</button>
     </div>
     <div class="login-error" id="loginError"></div>
   </div>
@@ -245,6 +245,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6/dist/amazon-cognito-identity.min.js"></script>
+<script>
   const PRODUCTS_API = 'https://dnkjlq3ie4.execute-api.us-east-1.amazonaws.com/products';
   const ORDERS_API   = 'https://dnkjlq3ie4.execute-api.us-east-1.amazonaws.com/orders';
   const POOL_DATA    = { UserPoolId: 'us-east-1_2j5XfbyQ8', ClientId: '6hahghern9ph1b6no8mqo6l4p1' };
@@ -514,6 +515,13 @@
       loadProducts();
     } catch (err) { alert('Error: ' + err.message); }
   }
+
+  // Wire up buttons after DOM + script are ready
+  document.getElementById('btnLogin').addEventListener('click', doLogin);
+  document.getElementById('btnNewPassword').addEventListener('click', doNewPassword);
+  document.getElementById('loginPassword').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+  document.getElementById('newPassword').addEventListener('keydown', e => { if (e.key === 'Enter') doNewPassword(); });
+  document.getElementById('confirmPassword').addEventListener('keydown', e => { if (e.key === 'Enter') doNewPassword(); });
 </script>
 </body>
 </html>
