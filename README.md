@@ -46,3 +46,5 @@ The pain point is gone when customers complete a purchase online without contact
 
 AWS Academy Learner Lab
 
+Note: the AWS environment for this project was provided by Seneca Polytechnic and has been decommissioned after the course. The deployment pipeline now fails because the AWS credentials no longer exist. Test results from the project are documented in the docs folder.
+
